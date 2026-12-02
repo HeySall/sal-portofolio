@@ -93,8 +93,8 @@ export default function CreekmoreDetailPage() {
                 <span className="cr__label-text">{c.challenge.title}</span>
               </div>
               <h2 className="cr__challenge-heading">
-                Small business owners don't shop for marketing.{' '}
-                They shop for <span className="cr__highlight">more customers.</span>
+                {c.challenge.heading}{' '}
+                <span className="cr__highlight">{c.challenge.headingHighlight}</span>
               </h2>
             </div>
             <div className="cr__challenge-right">
@@ -104,7 +104,15 @@ export default function CreekmoreDetailPage() {
             </div>
           </div>
 
+          {/* Translation Banner */}
+          <img
+            src="/assets/projects/creekmore/challenge.png"
+            alt="How agencies talk vs what owners actually want"
+            className="cr__challenge-banner-img"
+          />
+
           {/* Cards */}
+          <SectionLabel>{c.challenge.principlesLabel}</SectionLabel>
           <div className="cr__principles-cards">
             {c.challenge.principles.map((principle, i) => (
               <div
@@ -147,8 +155,7 @@ export default function CreekmoreDetailPage() {
             <span className="cr__quote-mark">"</span>
             <div className="cr__quote-body">
               <p className="cr__quote-text">
-                Make it feel human, prove it works, and make calling us the{' '}
-                <span className="cr__highlight">easiest next step.</span>
+                Make it feel human, <span className="cr__highlight">prove it works</span>, and make calling us the easiest next step.
               </p>
               <p className="cr__quote-citation">— Project brief</p>
             </div>
@@ -162,7 +169,7 @@ export default function CreekmoreDetailPage() {
         <div className="cr__dir-inner">
           <Section className="cr__section--surface">
           <SectionLabel>{c.designDirection.title}</SectionLabel>
-          <h2 className="cr__heading">{c.designDirection.heading}</h2>
+          <h2 className="cr__heading">{c.designDirection.heading}{' '}<span className="cr__highlight">{c.designDirection.headingHighlight}</span></h2>
           <p className="cr__text">{c.designDirection.body}</p>
 
           {/* Flow pills */}
@@ -192,32 +199,32 @@ export default function CreekmoreDetailPage() {
           {/* Color palette + Typography */}
           <div className="cr__palette-wrap">
             <div className="cr__palette-grid">
-              {/* Navy large */}
+              {/* Forest large */}
               <div className="cr__swatch cr__swatch--navy cr__swatch--large">
-                <span className="cr__swatch-name">Navy</span>
-                <span className="cr__swatch-hex">#0F233B</span>
+                <span className="cr__swatch-name">Forest</span>
+                <span className="cr__swatch-hex">#10342A</span>
                 <span className="cr__swatch-role">Foundation · text · inverse surfaces</span>
               </div>
               {/* Right 2x2 */}
               <div className="cr__palette-right">
                 <div className="cr__swatch cr__swatch--cyan">
-                  <span className="cr__swatch-name">Cyan</span>
-                  <span className="cr__swatch-hex">#2FD7F7</span>
-                  <span className="cr__swatch-role">Accent on navy · primary CTA</span>
+                  <span className="cr__swatch-name">Lime</span>
+                  <span className="cr__swatch-hex">#C5F04A</span>
+                  <span className="cr__swatch-role">Accent on forest · primary CTA</span>
                 </div>
                 <div className="cr__swatch cr__swatch--blue">
-                  <span className="cr__swatch-name">Bright Blue</span>
-                  <span className="cr__swatch-hex">#087CF0</span>
-                  <span className="cr__swatch-role">Accent on white & ice</span>
+                  <span className="cr__swatch-name">Field Green</span>
+                  <span className="cr__swatch-hex">#1A7F45</span>
+                  <span className="cr__swatch-role">Accent on white & mint</span>
                 </div>
                 <div className="cr__swatch cr__swatch--ice">
-                  <span className="cr__swatch-name">Ice</span>
-                  <span className="cr__swatch-hex">#EAF4FF</span>
+                  <span className="cr__swatch-name">Mint</span>
+                  <span className="cr__swatch-hex">#EEF6E9</span>
                   <span className="cr__swatch-role">Soft surfaces</span>
                 </div>
                 <div className="cr__swatch cr__swatch--slate">
-                  <span className="cr__swatch-name">Slate</span>
-                  <span className="cr__swatch-hex">#3A4D66</span>
+                  <span className="cr__swatch-name">Moss</span>
+                  <span className="cr__swatch-hex">#3D5248</span>
                   <span className="cr__swatch-role">Secondary text</span>
                 </div>
               </div>
@@ -352,7 +359,7 @@ export default function CreekmoreDetailPage() {
       <div className="cr__wrap">
         <Section>
           <SectionLabel>{c.designSystem.title}</SectionLabel>
-          <h2 className="cr__heading">{c.designSystem.heading}</h2>
+          <h2 className="cr__heading">{c.designSystem.heading} <span className="cr__highlight">{c.designSystem.headingHighlight}</span> {c.designSystem.headingEnd}</h2>
           <p className="cr__text" style={{maxWidth: '520px'}}>{c.designSystem.body}</p>
 
           {/* Stats row */}

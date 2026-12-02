@@ -1,10 +1,10 @@
 export const creekmoreData = {
   hero: {
-    title: 'Creekmore – Turning an agency homepage into a',
+    title: 'Fieldwise – Turning an agency homepage into a',
     titleHighlight: 'lead engine',
     titleEnd: 'for small businesses.',
     description:
-      'A homepage redesign concept for Creekmore Marketing, a Kentucky digital agency that helps local businesses get more calls, leads and customers — while keeping a real person one tap away.',
+      'A homepage concept for Fieldwise Marketing, a fictional regional agency that helps local businesses get more calls, booked jobs and regulars.',
     image: '/assets/projects/creekmore/hero-creek.png',
   },
   meta: {
@@ -13,64 +13,71 @@ export const creekmoreData = {
     industry: 'Digital Marketing Agency',
   },
   atAGlance: {
-    title: 'At a glance',
+    title: 'At a Glance',
     problem:
-      "Busy owners couldn't tell, in a few seconds, what Creekmore does or whether they're the right fit - and neither could Creekmore's team.",
+      "Busy owners couldn't tell, in a few seconds, what the agency would actually do for their business.",
     approach:
-      'A results-first story: promise, proof, process, then the call. Every section answers one question owners actually ask.',
+      'A results-first story: promise, proof, process, then a real person one tap away.',
     output:
-      'Desktop and mobile homepage, a Figma design system, and a new visual language grounded in trust and results.',
+      'Desktop and mobile homepage, a Figma design system and a working HTML prototype.',
   },
   challenge: {
     title: 'The Challenge',
-    heading:
-      "Small business owners don't shop for marketing. They shop for more customers.",
+    heading: "Small business owners don't shop for marketing.",
+    headingHighlight: 'They shop for more customers.',
     body: [
-      "Creekmore's audience is plumbers, salons, restaurants, and contractors - busy owners who rarely think about marketing until they realize revenue is flat or the phone has stopped ringing.",
-      'The old homepage looked professional, but it spoke the language of agencies, not the language of owners. By the time a visitor understood what Creekmore offered, they had already left.',
+      'The audience is contractors, salons, restaurants and home builders — busy owners who judge an agency in seconds, mostly on their phone, between jobs.',
+      'The old homepage looked professional but explained services, kept proof low on the page and made the next step feel like a sales process.',
     ],
-    quote:
-      '"Make it feel human, prove it works, and make calling us the easiest next step." - Project brief',
+    translationBanner: {
+      left: {
+        label: 'How Agencies Talk',
+        pills: ['Full-service solutions', 'SEO · PPC · SMM', 'Monthly reports', 'Request a proposal'],
+      },
+      right: {
+        label: 'What Owners Actually Want',
+        pills: ['More calls', 'Booked jobs', 'Know where money goes', 'A real person'],
+      },
+    },
+    principlesLabel: 'So the page had to be',
+    quote: '"Make it feel human, prove it works, and make calling us the easiest next step." - Project brief',
     principles: [
       {
         number: '01',
         title: 'Human',
-        description:
-          'Feel like a local team you can call, not a faceless corporate agency.',
+        description: 'Feel like a local team you can call, not a faceless agency.',
       },
       {
         number: '02',
         title: 'Outcome-led',
-        description:
-          "Show what each service gets an owner, not what it's called or how it's structured.",
+        description: "Show what each service gets an owner, not what it's called.",
       },
       {
         number: '03',
         title: 'Proof-first',
-        description:
-          'Let real results and real clients do the persuading, not just claims.',
+        description: 'Let real results and real owners do the persuading.',
       },
       {
         number: '04',
         title: 'Conversion-focused',
-        description:
-          'Keep a real phone number one glance, or one tap, away at every scroll depth.',
+        description: 'Keep a real phone number one glance, or one tap, away.',
       },
     ],
   },
   designDirection: {
     title: 'Design Direction',
-    heading: 'From agency brochure to a results-first story.',
+    heading: 'From agency brochure to a',
+    headingHighlight: 'results-first story.',
     body: 'Instead of a list of services, I treated the page like a sales conversation with a busy owner. Every section answers one question they\'d actually ask, in this order:',
     flow: ['Promise', 'Proof', 'Process', 'The call'],
     designPrinciples: [
       {
         title: 'One accent per section',
-        description: 'Navy carries the page. Bright blue on white and ice, cyan on navy, so the eye always lands on one thing.',
+        description: 'Forest carries the page. Field green on white and mint, lime on forest, so the eye always lands on one thing.',
       },
       {
         title: 'Bold voice, calm layout',
-        description: 'Big ExtraBold headlines carry the brand\'s personality, cards and generous spacing keep it easy to scan.',
+        description: 'Big ExtraBold headlines carry the brand\'s personality; cards and generous spacing keep it easy to scan.',
       },
       {
         title: "Show, don't list",
@@ -78,14 +85,15 @@ export const creekmoreData = {
       },
     ],
     palette: [
-      { name: 'Navy', hex: '#0F233B', role: 'Foundation · text · inverse surfaces', large: true },
-      { name: 'Cyan', hex: '#2FD7F7', role: 'Accent on navy · primary CTA', accent: true },
-      { name: 'Bright Blue', hex: '#087CF0', role: 'Accent on white & ice' },
-      { name: 'Ice', hex: '#EAF4FF', role: 'Soft surfaces' },
-      { name: 'Slate', hex: '#3A4D66', role: 'Secondary text' },
+      { name: 'Forest', hex: '#10342A', role: 'Foundation · text · inverse surfaces', large: true },
+      { name: 'Lime', hex: '#C5F04A', role: 'Accent on forest · primary CTA', accent: true },
+      { name: 'Field Green', hex: '#1A7F45', role: 'Accent on white & mint' },
+      { name: 'Mint', hex: '#EEF6E9', role: 'Soft surfaces' },
+      { name: 'Moss', hex: '#3D5248', role: 'Secondary text' },
     ],
-    accentRule: 'Bright blue on white and ice, cyan on navy. Never cyan text on white; never bright blue for small body text.',
+    accentRule: 'Field green on white and mint, lime on forest. Never lime text on white; never field green for small body text.',
     componentImages: [
+      '/assets/projects/creekmore/dir-0.png',
       '/assets/projects/creekmore/dir-1.png',
       '/assets/projects/creekmore/dir-2.png',
       '/assets/projects/creekmore/dir-3.png',
@@ -228,7 +236,9 @@ export const creekmoreData = {
   },
   designSystem: {
     title: 'Design System',
-    heading: 'Creek: one system behind every screen.',
+    heading: 'Field:',
+    headingHighlight: 'one system',
+    headingEnd: 'behind every screen.',
     body: 'I built the Figma file as a real library, variables first and components second. It paid off late: switching to a single type family and rounding every size to an even number took minutes, not hours.',
     stats: [
       { value: '32', label: 'text styles, all even sizes' },
@@ -238,18 +248,18 @@ export const creekmoreData = {
     ],
     colorTokens: [
       { name: 'bg/page', value: '#FFFFFF', label: 'White · #FFFFFF', light: true },
-      { name: 'bg/subtle', value: '#EAF4FF', label: 'Ice · #EAF4FF', light: true },
-      { name: 'bg/inverse', value: '#0F233B', label: 'Navy · #0F233B', dark: true },
-      { name: 'text/primary', value: '#0F233B', label: 'Navy · #0F233B', dark: true },
-      { name: 'text/secondary', value: '#3A4D66', label: 'Slate · #3A4D66', dark: true },
-      { name: 'accent/on-light', value: '#087CF0', label: 'Bright Blue · #087CF0', dark: true },
-      { name: 'accent/on-dark', value: '#2FD7F7', label: 'Cyan · #2FD7F7', light: true },
-      { name: 'action/primary', value: '#2FD7F7', label: 'Cyan · #2FD7F7', light: true },
+      { name: 'bg/subtle', value: '#EEF6E9', label: 'Mint · #EEF6E9', light: true },
+      { name: 'bg/inverse', value: '#10342A', label: 'Forest · #10342A', dark: true },
+      { name: 'text/primary', value: '#10342A', label: 'Forest · #10342A', dark: true },
+      { name: 'text/secondary', value: '#3D5248', label: 'Moss · #3D5248', dark: true },
+      { name: 'accent/on-light', value: '#1A7F45', label: 'Field Green · #1A7F45', dark: true },
+      { name: 'accent/on-dark', value: '#C5F04A', label: 'Lime · #C5F04A', light: true },
+      { name: 'action/primary', value: '#C5F04A', label: 'Lime · #C5F04A', light: true },
     ],
     typeScale: [
       { name: 'Display', spec: '96 / 96 · ExtraBold', preview: 'Obsessed', size: '2.2rem' },
       { name: 'Heading H1', spec: '56 / 58 · ExtraBold', preview: 'Digital marketing', size: '1.4rem' },
-      { name: 'Heading H3', spec: '32 / 38 · ExtraBold', preview: '(859) 309–5987', size: '1.1rem' },
+      { name: 'Heading H3', spec: '32 / 38 · ExtraBold', preview: '(555) 014–2290', size: '1.1rem' },
       { name: 'Label', spec: '16 / 22 · Bold', preview: 'See the full portfolio', size: '0.9rem' },
       { name: 'Body', spec: '16 / 26 · Regular', preview: 'You call, we answer.', size: '0.85rem' },
       { name: 'Eyebrow', spec: '12 / 16 · 10% · Bold', preview: 'OUR WORK', size: '0.75rem' },
