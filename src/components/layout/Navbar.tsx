@@ -6,7 +6,7 @@ import { siteConfig } from '../../data/site'
 import './Navbar.css'
 
 const navLinks = [
-  { label: 'Work', href: '/#work' },
+  { label: 'Work', href: '/work' },
   { label: 'About', href: '/#about' },
   { label: 'Contact', href: '/#contact' },
 ]
@@ -29,10 +29,13 @@ export default function Navbar() {
 
   const handleAnchorClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     if (href.startsWith('/#')) {
-      e.preventDefault()
       const id = href.replace('/#', '')
-      const el = document.getElementById(id)
-      if (el) el.scrollIntoView({ behavior: 'smooth' })
+      if (location.pathname === '/') {
+        e.preventDefault()
+        const el = document.getElementById(id)
+        if (el) el.scrollIntoView({ behavior: 'smooth' })
+      }
+      // if not on home, let the browser navigate to /#id naturally
       setMobileOpen(false)
     }
   }
