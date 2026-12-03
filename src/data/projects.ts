@@ -21,13 +21,13 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: 'creekmore',
-    title: 'Creekmore',
-    subtitle: 'Turning an agency homepage into a lead magnet',
+    title: 'Fieldwise',
+    subtitle: 'Turning an agency homepage into a lead engine for small businesses.',
     tags: ['Web Design', 'Marketing'],
     status: 'live',
     thumbnail: '/assets/projects/creekmore.png',
     overview:
-      'A homepage redesign concept for Creekmore Marketing that transforms the site from an agency brochure into a results-first story that small business owners can understand and act on.',
+      'Turning an agency homepage into a lead engine for small businesses.',
     role: 'UI/UX Designer',
     duration: '2 weeks',
     year: '2025',
