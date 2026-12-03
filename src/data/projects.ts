@@ -9,6 +9,7 @@ export interface Project {
   subtitle: string
   tags: string[]
   status: 'live' | 'coming-soon'
+  hidden?: boolean
   thumbnail: string
   overview?: string
   role?: string
@@ -79,6 +80,7 @@ export const projects: Project[] = [
     subtitle: 'Customer Referral Experience',
     tags: ['Automotive', 'App Design', 'UX Flow'],
     status: 'live',
+    hidden: true,
     thumbnail: '/assets/projects/digiroom-referral.png',
     overview:
       'Designing an end-to-end referral experience that connects existing Digiroom users with prospective car buyers and helps Auto2000 capture information for sales follow-up.',

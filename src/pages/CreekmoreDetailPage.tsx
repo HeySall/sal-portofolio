@@ -495,7 +495,7 @@ export default function CreekmoreDetailPage() {
             style={{ backgroundImage: `url('/assets/projects/digiroom/digiroom-thankyou-bg.png')` }}
           />
           <div className="cr__thankyou-content">
-            <h2 className="cr__thankyou-title">Thank You For Reading!</h2>
+            <h2 className="cr__thankyou-title">Thank You For Reading So Far!</h2>
             <p className="cr__thankyou-sub">Ready for Your Next Favourite Collaboration?</p>
             <a href="mailto:adityafaisal65@gmail.com" className="cr__thankyou-btn">
               GET IN TOUCH NOW!

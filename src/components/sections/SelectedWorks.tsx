@@ -40,7 +40,7 @@ export default function SelectedWorks() {
           initial="hidden"
           animate={controls}
         >
-          {projects.slice(0, 4).map((project) => (
+          {projects.filter(p => !p.hidden).slice(0, 4).map((project) => (
             <motion.div
               key={project.id}
               className={`works__card ${project.status === 'coming-soon' ? 'works__card--coming-soon' : ''}`}

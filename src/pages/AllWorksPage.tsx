@@ -71,7 +71,7 @@ export default function AllWorksPage() {
             initial="hidden"
             animate="visible"
           >
-            {projects.map((project) => (
+            {projects.filter(p => !p.hidden).map((project) => (
               <motion.div
                 key={project.id}
                 className="all-works__card"
