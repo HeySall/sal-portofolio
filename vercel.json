@@ -1,5 +1,10 @@
 {
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+  "redirects": [
+    { "source": "/work/lolly-job", "destination": "/#case-lolly-job", "permanent": false },
+    { "source": "/work", "destination": "/#work", "permanent": false },
+    { "source": "/work/:path*", "destination": "/#work", "permanent": false }
+  ],
+  "headers": [
+    { "source": "/img/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
   ]
 }
