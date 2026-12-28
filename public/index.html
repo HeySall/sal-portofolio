@@ -1310,6 +1310,39 @@ button.lc-b{cursor:pointer}.home button.lc-b:focus-visible{outline:3px solid var
 .pick{gap:0}.pick>div:first-child{display:contents}.pick h2{order:0}.pick-v{order:1;height:400px;margin-top:28px;overflow:hidden}.pick-l{order:2;position:relative;margin:0 calc(-1*clamp(20px,4vw,56px));padding:16px clamp(10px,3vw,40px) 20px;background:#E8EFFD;box-shadow:0 -1px 0 #CFDAF3}}
 @media (max-width:600px){.case-view .x-ct{min-width:0}.x-ct th:nth-child(3),.x-ct td:nth-child(3){display:none}}
 .lj .x-hrd{margin-top:40px}.lj .x-hrd li:last-child figure{border-color:#1747D6;box-shadow:0 0 0 1px #1747D6}
+
+/* ---------- desktop sizes: calmer at 100% zoom; phones and tablets keep their own ---------- */
+@media (min-width:1001px){
+.in{width:min(1080px,100% - 64px)}
+.logo{width:122px;height:41px}.top2 .in{min-height:72px}.top2 a{font-size:16px}
+.home h2{font-size:clamp(32px,2.9vw,42px)}.open h1{font-size:clamp(34px,3vw,44px)}.open .lead{font-size:16px}
+.copy{grid-template-columns:minmax(0,1fr) minmax(280px,340px)}.open .note{font-size:26px}
+.home .head p{margin-top:10px;font-size:17px}.head{margin-bottom:36px}
+.cards{padding:84px 0 100px}.xp{padding-bottom:88px}.path,.help{padding:88px 0}
+.pt h3{font-size:22px}.pt{padding-top:14px}.stamp,.stamp b{font-size:16px}
+.wt{margin-top:52px}.wt b{font-size:17px}
+.stops li{grid-template-rows:262px auto}.isle{width:198px;height:198px;background-size:792px 198px;margin-left:-8px}.i0{margin-top:52px}.i2{margin-top:40px}.i1{background-position:-198px 0}.i2{background-position:-396px 0}.i3{background-position:-594px 0}.stops h3{font-size:20px}
+.svc{font-size:19px}.demo{min-height:520px}
+.end h2{font-size:clamp(44px,5vw,72px)}.end .lead{font-size:17px}.end{min-height:min(100svh,780px)}
+.g-say{font-size:clamp(36px,3.9vw,58px)}.g-panel{width:340px;padding:28px 28px 16px}.g-panel h1{font-size:38px}.g-role{margin:10px 0 24px;font-size:16px}.g-enter{min-height:54px;padding:0 20px;font-size:17px}
+.case-view{--pad-l:max(32px,calc((100vw - 1080px)/2))}
+.cv-bar .in{min-height:64px}.cv-back{min-height:40px!important;font-size:16px}
+.cs-t{padding-top:56px;gap:20px 56px}.cs-hero h1{font-size:clamp(36px,3.6vw,52px)}.cs-hero .x-lede{font-size:17px}.cs-k{margin-top:8px;font-size:16px}
+.cs-card{margin-top:40px;padding:13px}.cs-card .stamp,.cs-card .stamp b{font-size:20px}
+.x-strip dd{font-size:16px}.x-toc{margin-top:40px}.x-toc a{min-height:40px;padding:0 12px}
+.lj{padding-top:92px}.case-view .lj h2{font-size:clamp(28px,2.5vw,36px)}
+.lj-p p{font-size:18px}.lj-t{margin-top:14px;font-size:16.5px}.lj h3{font-size:18px}.lj .x-hrd h3{font-size:18px}.fw-db p{margin-top:14px;font-size:16.5px}
+.lj-tb,.dg-lb li p,.lj-why li,.case-view .x-ct td{font-size:16px}
+.lj-ph{padding:0 34px;column-gap:26px}.lj-ph .ph{height:clamp(300px,27vw,388px);padding-top:44px}
+.tour{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px}.tour-l b,.pick-l b,.dg-lb li b{font-size:17px}.tour-l button,.pick-l button{padding:11px 16px}.tour-v{height:min(74vh,580px)}
+.pick{padding:44px;padding-bottom:0}.pick>div:first-child{padding-bottom:44px}.pick-l{margin-left:-16px}.pick-v{height:500px}.pick-v img{width:270px}
+.fw-ph img{width:166px}.dg-tm .sh img{width:190px}.hr-cl figcaption{font-size:16.5px}.hr-cl figcaption b{font-size:20px}
+.x-next{margin:104px 0 64px;padding:40px 44px}.x-next .x-t{font-size:clamp(32px,3.4vw,48px)}.nx-k{font-size:16px}.nx-c{width:min(36%,330px)}
+.x-next .x-t{max-width:14ch}
+.case-view .x-note{margin-top:80px}
+}
+@media (min-width:1001px) and (max-width:1300px){.cplane{left:-20px;bottom:-40px;width:116px;height:116px}}
+@media (min-width:1301px){.cplane{left:-62px;width:128px;height:128px}}
 /* cases-css:end */</style>
 </head>
 <body class="locked gate">
