@@ -1,5 +1,17 @@
 {
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "public",
+  "redirects": [
+    { "source": "/work/creekmore", "destination": "/#case-fieldwise", "permanent": false },
+    { "source": "/work/digiroom-auto2000", "destination": "/#case-digiroom-credit-simulation", "permanent": false },
+    { "source": "/work/lolly-job", "destination": "/#case-lolly-job", "permanent": false },
+    { "source": "/work", "destination": "/#work", "permanent": false },
+    { "source": "/work/:path*", "destination": "/#work", "permanent": false }
+  ],
+  "headers": [
+    { "source": "/(img|xp|fonts)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }] }
   ]
 }
