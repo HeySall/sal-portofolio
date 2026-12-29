@@ -144,7 +144,7 @@ if(b<w)col=mix(col,vec3(.9647,.9765,1.),max(sq(f,.86),step(.55,w-b)));
 if(w>=1.)col=vec3(.9647,.9765,1.);
 gl_FragColor=vec4(col,1.);}`;
 
-export function createSky(canvas, { reduce = false } = {}) {
+export function createSky(canvas, { reduce = false, on = () => {} } = {}) {
   const r = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'high-performance' });
   r.setClearColor(0, 0); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
   r.toneMapping = THREE.NoToneMapping; r.outputColorSpace = THREE.LinearSRGBColorSpace;
@@ -215,6 +215,7 @@ export function createSky(canvas, { reduce = false } = {}) {
   function nose() { rig.updateMatrixWorld(true); const a = ship.localToWorld(V(0, -.1, -4.1)), b = ship.localToWorld(V(0, 0, 3)); return { a: Math.atan2(a.y - b.y, a.x - b.x), tip: a, tail: b }; }
   function over(x, y) { const p = world(x, y), n = nose(), a = n.tip.setZ(0), b = n.tail.setZ(0), ab = b.clone().sub(a), t = clamp(p.clone().sub(a).dot(ab) / ab.lengthSq()); return a.add(ab.multiplyScalar(t)).distanceTo(p) < rig.scale.x * (.45 + 1.5 * t); }
   function hit(to) {
+    on('hit', clamp(to.x / vw + .5) * 2 - 1);
     const u = cellsMat.uniforms, g = u.grid.value, h = holes[nextHole]; h.age = 0; h.i = nextHole; nextHole = (nextHole + 1) % 6;
     u.holes.value[h.i].set((to.x / vw + .5) * g.x * u.unit.value, (to.y / vh + .5) * g.y * u.unit.value, 0, 0);
     for (let i = 0; i < 14; i++) { const b = bit[nextBit], a = Math.random() * 6.283, v = 1 + Math.random() * 2.6; nextBit = (nextBit + 1) % 84; Object.assign(b, { x: to.x, y: to.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, size: .07 + Math.random() * .11 }); }
@@ -224,7 +225,7 @@ export function createSky(canvas, { reduce = false } = {}) {
     if (s.hold > 0 && (s.hold -= dt) <= 0) s.wantAim = 0; if (!s.wantAim && Math.abs(s.aim) < .0005) s.aim = 0;
     s.queue = s.queue.filter(o => {
       if ((o.wait -= dt) > 0) return true;
-      const n = nose(), free = bolts.filter(b => !b.on).slice(0, 2), d = Math.hypot(o.to.x - n.tip.x, o.to.y - n.tip.y); s.kick = 1;
+      const n = nose(), free = bolts.filter(b => !b.on).slice(0, 2), d = Math.hypot(o.to.x - n.tip.x, o.to.y - n.tip.y); s.kick = 1; on('shot', clamp(n.tip.x / vw + .5) * 2 - 1);
       free.forEach((b, i) => { const k = (i ? 1 : -1) * .16, off = V(-Math.sin(n.a) * k, Math.cos(n.a) * k, 0), from = n.tip.clone().add(off); Object.assign(b, { on: true, t: -i * .05, time: clamp(d / 20, .24, .55), from, mid: from.clone().add(V(Math.cos(n.a), Math.sin(n.a), 0).multiplyScalar(d * .45)), to: o.to, last: i === free.length - 1 }); });
       return false;
     });
@@ -264,7 +265,7 @@ export function createSky(canvas, { reduce = false } = {}) {
     launch(onReveal) { s.wantAim = 0; s.go = 0; s.reveal = onReveal; s.tx = s.ty = 0; start(); return new Promise(f => s.done = f); },
     // move the same canvas between the gate and the footer
     place(el, foot) { el.prepend(canvas); s.foot = foot; calm(); Object.assign(s, { go: -1, climb: 0, boost: 0, wantBoost: 0, tx: 0, ty: 0 }); onSize(); },
-    roll() { if (s.roll >= 1) { s.roll = 0; if (s.paused) { s.roll = 1; } } },
+    roll() { if (s.roll >= 1) { s.roll = 0; if (s.paused) { s.roll = 1; } else on('roll', 0); } },
     skip() { if (s.go >= 0) s.go = 1; },
     reset() { Object.assign(s, { go: -1, climb: 0, boost: 0, wantBoost: 0 }); size(); draw(); if (!s.paused) start(); }
   };
