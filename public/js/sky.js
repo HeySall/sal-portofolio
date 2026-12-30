@@ -123,25 +123,34 @@ float o=h.w*smoothstep(.15,.08,d);near=mix(near,.12,o);far=mix(far,.2,o);
 float v=(1.-h.z)*smoothstep(.04,0.,abs(d-.02-.17*sqrt(h.z)));if(v>.03)near=max(near,.5+.3*v);}
 vec2 sc=c+floor(vec2(0.,climb*14.));float st=step(.9965,hs(sc))*(.35+.65*hs(sc+9.));
 gl_FragColor=vec4(near,far,st*(.75+.25*sin(t*1.5+hs(sc)*40.)),hs(c+31.));}`;
-const DRAW = `precision highp float;varying vec2 vUv;uniform sampler2D cells,ship;uniform vec2 grid;uniform float gone,cover,white,edge;
+const DRAW = `precision highp float;varying vec2 vUv;uniform sampler2D cells,ship;uniform vec2 grid;uniform float gone,cover,white,edge,night,unit;uniform vec4 moon;uniform vec3 met;
 float bay(vec2 c){vec2 m=mod(c,4.);float x=m.x,y=m.y;float a=mod(x,2.),b=mod(y,2.),d=floor(x/2.),e=floor(y/2.);
 return (4.*mod(2.*a+3.*b-4.*a*b+0.,4.)+mod(2.*d+3.*e-4.*d*e,4.)+.5)/16.;}
 float sq(vec2 f,float s){vec2 d=abs(f-.5);return step(max(d.x,d.y),s*.5);}
 void main(){vec2 g=vUv*grid,c=floor(g),f=fract(g),uv=(c+.5)/grid;vec4 k=texture2D(cells,uv);float y=uv.y*mix(1.,.42,edge);
 if(k.a<gone){gl_FragColor=vec4(0.);return;}
 vec3 day=mix(vec3(.50,.71,1.),vec3(.18,.43,.96),smoothstep(0.,.5,y));day=mix(day,vec3(.07,.24,.76),smoothstep(.4,1.05,y));
-vec3 col=day;
-float b=bay(c),fade=1.;
+vec3 dusk=mix(vec3(.17,.26,.58),vec3(.075,.125,.36),smoothstep(0.,.5,y));dusk=mix(dusk,vec3(.028,.05,.175),smoothstep(.4,1.05,y));
+float b=bay(c),fade=1.;vec3 paper=mix(vec3(.9647,.9765,1.),vec3(.0471,.0824,.2118),night);
+vec3 col=mix(day,dusk,night);
+if(night>.01){col+=vec3(.78,.86,1.)*k.b*sq(f,.62)*smoothstep(.3,1.,night);
+vec2 q=(c+.5-moon.xy*grid)*unit;float R=moon.z,d=length(q)/R;
+col+=vec3(.20,.27,.52)*floor(clamp(1.-(d-1.)/1.5,0.,1.)*4.+b)/4.*.55*step(1.,d)*night;
+if(d<1.){float cr=0.;cr=max(cr,step(length(q/R-vec2(-.34,.28)),.24));cr=max(cr,step(length(q/R-vec2(.30,-.10)),.17));cr=max(cr,step(length(q/R-vec2(-.18,-.46)),.15));cr=max(cr,step(length(q/R-vec2(.36,.47)),.11));
+float sh=floor(clamp((dot(q/R,vec2(-.55,.6))+.75)*.9,0.,1.)*3.+b)/3.;vec3 m=mix(vec3(.66,.72,.90),vec3(.98,.97,.90),sh);m=mix(m,m*vec3(.82,.85,.92),cr);col=mix(col,m,sq(f,.94)*moon.w);}
+if(met.z>0.&&met.z<1.){vec2 dir=normalize(vec2(-.86,-.5)),h=(met.xy*grid)*unit+dir*met.z*.62,v=(c+.5)*unit-h;float a=dot(v,-dir),w=abs(dot(v,vec2(-dir.y,dir.x)));
+float tail=.24*smoothstep(0.,.25,met.z);if(a>-.004&&a<tail&&w<unit*.75)col=mix(col,vec3(.94,.96,1.),(1.-a/tail)*(1.-smoothstep(.7,1.,met.z))*sq(f,.8)*night);}}
 col+=.035*sq(f,.42);
-float far=smoothstep(.5,.8,k.g+cover*.6-.10*smoothstep(.45,.8,y))*fade;float fs=floor(far*3.+b)/3.;col=mix(col,vec3(.72,.85,1.),sq(f,.25+.4*fs)*step(.01,fs)*.5);
+float far=smoothstep(.5,.8,k.g+cover*.6-.10*smoothstep(.45,.8,y))*fade;float fs=floor(far*3.+b)/3.;col=mix(col,mix(vec3(.72,.85,1.),vec3(.24,.33,.66),night),sq(f,.25+.4*fs)*step(.01,fs)*.5);
 float near=smoothstep(.47,.72,k.r+cover+.13*(1.-smoothstep(0.,.5,y))-.10*smoothstep(.5,.85,y))*fade;float ns=floor(near*4.+b)/4.;
 float up=smoothstep(.47,.72,texture2D(cells,uv+vec2(-2.,6.)/grid).r+cover)*fade;float under=clamp(up*1.15-near*.35,0.,1.);
-col=mix(col,mix(mix(vec3(.80,.90,1.),vec3(1.),ns),vec3(.70,.83,1.),under*.75),sq(f,.3+.56*ns)*step(.01,ns)*(.45+.5*ns));
+vec3 cl=mix(mix(vec3(.80,.90,1.),vec3(1.),ns),vec3(.70,.83,1.),under*.75),cn=mix(mix(vec3(.27,.35,.66),vec3(.58,.67,.92),ns),vec3(.17,.24,.52),under*.85)*mix(.62,1.,smoothstep(.04,.42,uv.y));
+col=mix(col,mix(cl,cn,night),sq(f,.3+.56*ns)*step(.01,ns)*(.45+.5*ns));
 vec4 s=texture2D(ship,uv);if(s.a>.02){vec3 p=s.rgb/max(s.a,.001);float e=dot(p,vec3(.25,.5,.25)),m=e*(1.+e*.32)/(1.+e*1.0);p*=1.32*m/max(e,.001);p=pow(clamp(p,0.,1.),vec3(.4545));float bl=max(0.,p.b-max(p.r,p.g)-.06);p.r-=bl*.55;p.g+=bl*.10;float l=dot(p,vec3(.3,.59,.11));
 col=mix(col,p*mix(.80,.9,l),smoothstep(.1,.5,s.a));col=mix(col,min(p*1.06,1.),sq(f,.78)*smoothstep(.1,.5,s.a));}
 float w=max(white*(1.55+.6*k.r)-.45,edge*smoothstep(.74,1.,uv.y+.10*(k.r-.4)));
-if(b<w)col=mix(col,vec3(.9647,.9765,1.),max(sq(f,.86),step(.55,w-b)));
-if(w>=1.)col=vec3(.9647,.9765,1.);
+if(b<w)col=mix(col,paper,max(sq(f,.86),step(.55,w-b)));
+if(w>=1.)col=paper;
 gl_FragColor=vec4(col,1.);}`;
 
 export function createSky(canvas, { reduce = false, on = () => {} } = {}) {
@@ -157,7 +166,7 @@ export function createSky(canvas, { reduce = false, on = () => {} } = {}) {
 
   const sun = new THREE.DirectionalLight('#FFF7EC', 2.5); sun.position.set(-5, 9, 7); sun.castShadow = true;
   sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 30 }); sun.shadow.bias = -.0006; sun.shadow.normalBias = .03;
-  scene.add(sun, new THREE.HemisphereLight('#BFD6FF', '#2A55D8', .8));
+  const hemi = new THREE.HemisphereLight('#BFD6FF', '#2A55D8', .8), DAY = new THREE.Color('#FFF7EC'), MOON = new THREE.Color('#C9D8FF'); scene.add(sun, hemi);
 
   // shots: tracer bolts that curve from the nose to the target, then a puff of pixels
   const lit = new THREE.MeshBasicMaterial({ color: '#FFFFFF' }), bolts = Array.from({ length: 12 }, () => { const m = new THREE.Mesh(new THREE.BoxGeometry(.13, .13, .95), lit); m.visible = false; scene.add(m); return { m, on: false }; });
@@ -165,12 +174,15 @@ export function createSky(canvas, { reduce = false, on = () => {} } = {}) {
   let nextBit = 0, nextHole = 0; const holes = Array.from({ length: 6 }, () => ({ age: 99 })), obj = new THREE.Object3D();
 
   const { g: ship, flames } = buildPlane(), rig = new THREE.Group(); ship.position.z = .3; rig.add(ship); scene.add(rig);
+  // wing lights, only at night
+  const lamps = [['#FF5A5A', -1], ['#5CFFA0', 1]].map(([c, d]) => { const m = new THREE.Mesh(new THREE.SphereGeometry(.13, 12, 8), new THREE.MeshBasicMaterial({ color: c })); m.position.set(d * 3.5, .6, 2.85); m.visible = false; ship.add(m); return m; });
+  let dark = 0, metAt = 3, met = -1;
 
   const flat = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)), post = new THREE.Scene(); quad.frustumCulled = false; post.add(quad);
   const shipRT = new THREE.WebGLRenderTarget(4, 4, { samples: 4, type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
   const cellRT = new THREE.WebGLRenderTarget(4, 4, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false });
   const cellsMat = new THREE.ShaderMaterial({ vertexShader: QUAD, fragmentShader: CELLS, blending: THREE.NoBlending, depthTest: false, uniforms: { grid: { value: new THREE.Vector2() }, t: { value: 0 }, climb: { value: 0 }, streak: { value: 0 }, unit: { value: 0 }, holes: { value: Array.from({ length: 6 }, () => new THREE.Vector4(0, 0, 1, 0)) } } });
-  const drawMat = new THREE.ShaderMaterial({ vertexShader: QUAD, fragmentShader: DRAW, blending: THREE.NoBlending, depthTest: false, uniforms: { cells: { value: cellRT.texture }, ship: { value: shipRT.texture }, grid: { value: new THREE.Vector2() }, white: { value: 0 }, edge: { value: 0 }, gone: { value: 0 }, cover: { value: 0 } } });
+  const drawMat = new THREE.ShaderMaterial({ vertexShader: QUAD, fragmentShader: DRAW, blending: THREE.NoBlending, depthTest: false, uniforms: { cells: { value: cellRT.texture }, ship: { value: shipRT.texture }, grid: { value: new THREE.Vector2() }, white: { value: 0 }, edge: { value: 0 }, gone: { value: 0 }, cover: { value: 0 }, night: { value: 0 }, unit: { value: 0 }, moon: { value: new THREE.Vector4(.8, .8, .085, 1) }, met: { value: new THREE.Vector3(0, 0, -1) } } });
   drawMat.premultipliedAlpha = true;
 
   let cellPx = 5, W = 0, H = 0, small = false, vw = 1, vh = 1;
@@ -183,7 +195,7 @@ export function createSky(canvas, { reduce = false, on = () => {} } = {}) {
     const q = 3; shipRT.setSize(cols * q, rows * q); cellRT.setSize(cols, rows);
     cam.aspect = cols / rows; cam.updateProjectionMatrix(); vh = 2 * Math.tan(cam.fov * Math.PI / 360) * cam.position.z; vw = vh * cam.aspect;
     cellsMat.uniforms.grid.value.set(cols, rows); drawMat.uniforms.grid.value.set(cols, rows);
-    cellsMat.uniforms.unit.value = 1 / Math.min(rows, 170) ;
+    cellsMat.uniforms.unit.value = drawMat.uniforms.unit.value = 1 / Math.min(rows, 170);
   }
 
   // poses. Rest: three-quarter view, nose toward the panel. Away: seen from behind, climbing.
@@ -205,6 +217,8 @@ export function createSky(canvas, { reduce = false, on = () => {} } = {}) {
     if (s.kick > .001) { const n = nose(); rig.position.x -= Math.cos(n.a) * s.kick * .22; rig.position.y -= Math.sin(n.a) * s.kick * .22; }
     flames.forEach((f, i) => { const k = .45 + b * 1.15 + turn * 1.3 + Math.sin(s.time * 31 + i * 2) * .05; f.scale.set(1, k, 1); f.material.opacity = .55 + .4 * b; });
     const u = cellsMat.uniforms; u.t.value = s.time; u.climb.value = s.climb; u.streak.value = smooth(.15, .6, p);
+    const nu = drawMat.uniforms; nu.night.value = dark; nu.moon.value.set(s.foot ? (small ? .82 : .5) : small ? .84 : .8, (s.foot ? (small ? -2 : .67) : small ? .73 : .8) - (1 - dark) * .55 - s.climb * .35, s.foot ? .07 : .085, Math.min(1, dark * 1.6)); nu.met.value.z = met;
+    sun.intensity = lerp(2.5, 1.35, dark); sun.color.lerpColors(DAY, MOON, dark); hemi.intensity = lerp(.8, .5, dark); scene.environmentIntensity = lerp(1, .42, dark); lamps.forEach((m, i) => { m.visible = dark > .5 && (s.paused || (s.time * .8 + i * .5) % 1 < .62); });
     const d = drawMat.uniforms; d.white.value = smooth(.4, .78, p); d.edge.value = s.foot ? 1 : 0; d.gone.value = p >= 1 ? 2 : smooth(.8, 1, p) * 1.01; d.cover.value = .12 * Math.sin(smooth(.15, .7, p) * Math.PI) ;
     r.setRenderTarget(shipRT); r.setClearColor(0, 0); r.clear(); r.render(scene, cam);
     quad.material = cellsMat; r.setRenderTarget(cellRT); r.render(post, flat);
@@ -240,7 +254,8 @@ export function createSky(canvas, { reduce = false, on = () => {} } = {}) {
   function calm() { s.queue = []; s.aim = s.wantAim = s.hold = s.kick = 0; bolts.forEach(b => { b.on = b.m.visible = false; }); bit.forEach(b => { b.life = 0; }); bits.visible = false; holes.forEach(h => { h.age = 99; }); cellsMat.uniforms.holes.value.forEach(v => { v.z = 1; v.w = 0; }); }
 
   function step(dt) {
-    s.time += dt; play(dt); if (s.roll < 1) s.roll = Math.min(1, s.roll + dt / 1.1); const k = 1 - Math.exp(-dt * 4);
+    s.time += dt; play(dt);
+    if (dark > .9) { if (met >= 0) { met += dt / .9; if (met >= 1) { met = -1; metAt = s.time + 5 + Math.random() * 7; } } else if (s.time > metAt && s.go < 0) { met = .001; drawMat.uniforms.met.value.set(.35 + Math.random() * .6, .78 + Math.random() * .2, 0); } } if (s.roll < 1) s.roll = Math.min(1, s.roll + dt / 1.1); const k = 1 - Math.exp(-dt * 4);
     s.mx += (s.tx - s.mx) * k; s.my += (s.ty - s.my) * k; s.boost += (s.wantBoost - s.boost) * k;
     if (s.go >= 0) { s.go = Math.min(1, s.go + dt / 2.2); s.climb += dt * 3.4 * smooth(.08, .45, s.go) * (1 - .8 * smooth(.6, 1, s.go)); }
     if (s.go >= .8 && s.reveal) { const f = s.reveal; s.reveal = null; f(); }
@@ -254,6 +269,7 @@ export function createSky(canvas, { reduce = false, on = () => {} } = {}) {
   addEventListener('resize', onSize);
   return {
     point(x, y) { if (!s.paused) { s.tx = x; s.ty = y; } },
+    night(v) { dark = v; if (!s.raf) draw(); },
     boost(on) { s.wantBoost = on ? 1 : 0; },
     pause(on) { s.paused = on; on ? stop() : start(); },
     // x and y are pixels from the canvas corner; without them it fires straight ahead
